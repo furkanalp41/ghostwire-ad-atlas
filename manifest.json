@@ -1,0 +1,1159 @@
+{
+  "generated": "static",
+  "sections": [
+    {
+      "num": 0,
+      "id": "method",
+      "title": "Metodoloji & Zihin Haritası",
+      "stage": "recon",
+      "status": "done",
+      "counts": {
+        "techniques": 0,
+        "tables": 3,
+        "cards": 0,
+        "steps": 7,
+        "sources": 0
+      },
+      "techniques": []
+    },
+    {
+      "num": 1,
+      "id": "recon",
+      "title": "Recon & nmap",
+      "stage": "recon",
+      "status": "done",
+      "counts": {
+        "techniques": 4,
+        "tables": 1,
+        "cards": 0,
+        "steps": 0,
+        "sources": 0
+      },
+      "techniques": [
+        {
+          "id": "quick-tcp",
+          "title": "Hızlı Tüm-Port Tespiti",
+          "commands": 2,
+          "boxes": [
+            "Active",
+            "Forest",
+            "Sauna",
+            "Resourced"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "svc-nse",
+          "title": "Servis / Versiyon + AD NSE Scriptleri",
+          "commands": 2,
+          "boxes": [
+            "Active",
+            "Blackfield",
+            "Return",
+            "Cascade"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "dc-fqdn",
+          "title": "DC Tespiti, Domain/FQDN Çıkarma, /etc/hosts Refleksi",
+          "commands": 2,
+          "boxes": [
+            "Forest",
+            "Sauna",
+            "Support",
+            "Intelligence"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "udp-dns",
+          "title": "UDP + DNS Recon (SRV, zone transfer)",
+          "commands": 2,
+          "boxes": [
+            "Intelligence",
+            "Cascade"
+          ],
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "num": 2,
+      "id": "enum",
+      "title": "Domain Enumeration (Unauth + Auth)",
+      "stage": "enum",
+      "status": "done",
+      "counts": {
+        "techniques": 7,
+        "tables": 1,
+        "cards": 0,
+        "steps": 0,
+        "sources": 0
+      },
+      "techniques": [
+        {
+          "id": "smb-null",
+          "title": "Null / Anonymous SMB Enum",
+          "commands": 4,
+          "boxes": [
+            "Active",
+            "Forest",
+            "Support",
+            "Cascade",
+            "Return"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "ldap-anon",
+          "title": "LDAP Anonymous Enum",
+          "commands": 4,
+          "boxes": [
+            "Forest",
+            "Sauna",
+            "Intelligence",
+            "Timelapse",
+            "Support"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "nxc-smb",
+          "title": "NetExec (nxc) — SMB Protokolü (Authenticated)",
+          "commands": 3,
+          "boxes": [
+            "Blackfield",
+            "Support",
+            "Cascade",
+            "Return",
+            "Active",
+            "Monteverde"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "nxc-ldap",
+          "title": "NetExec (nxc) — LDAP / gMSA / LAPS / Modüller",
+          "commands": 3,
+          "boxes": [
+            "Timelapse",
+            "Monteverde",
+            "Blackfield",
+            "Support",
+            "Flight"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "bloodhound",
+          "title": "BloodHound Collection (Graph Enum)",
+          "commands": 3,
+          "boxes": [
+            "Forest",
+            "Blackfield",
+            "Support",
+            "Cascade",
+            "Intelligence",
+            "Escape"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "powerview",
+          "title": "PowerView / AD Module (Host İçi Enum)",
+          "commands": 4,
+          "boxes": [
+            "Active",
+            "Cascade",
+            "Return",
+            "Blackfield",
+            "Forest"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "pass-pol",
+          "title": "Parola Politikası + Lockout Kontrolü (Spray Öncesi Refleks)",
+          "commands": 4,
+          "boxes": [
+            "Sauna",
+            "Support",
+            "Blackfield",
+            "Cascade",
+            "Active"
+          ],
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "num": 3,
+      "id": "preauth",
+      "title": "Pre-Auth Credential Access",
+      "stage": "cred",
+      "status": "done",
+      "counts": {
+        "techniques": 4,
+        "tables": 2,
+        "cards": 0,
+        "steps": 0,
+        "sources": 0
+      },
+      "techniques": [
+        {
+          "id": "username-enum",
+          "title": "Username Enumeration (Kerberos pre-auth ile)",
+          "commands": 3,
+          "boxes": [
+            "Sauna",
+            "Support",
+            "Fuse",
+            "Active"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "asrep-roast",
+          "title": "AS-REP Roasting (parola olmadan hash koparma)",
+          "commands": 4,
+          "boxes": [
+            "Sauna",
+            "Support",
+            "Blackfield",
+            "Forest"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "password-spray",
+          "title": "Password Spraying (tek parola → çok kullanıcı)",
+          "commands": 4,
+          "boxes": [
+            "Sauna",
+            "Support",
+            "Active",
+            "Blackfield"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "llmnr-relay",
+          "title": "LLMNR/NBT-NS/mDNS Poisoning + NTLM Relay",
+          "commands": 4,
+          "boxes": [
+            "Blackfield",
+            "Intelligence",
+            "Cascade"
+          ],
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "num": 4,
+      "id": "kerberos",
+      "title": "Kerberos Attacks",
+      "stage": "kerberos",
+      "status": "done",
+      "counts": {
+        "techniques": 6,
+        "tables": 2,
+        "cards": 0,
+        "steps": 0,
+        "sources": 0
+      },
+      "techniques": [
+        {
+          "id": "kerberoasting",
+          "title": "Kerberoasting",
+          "commands": 4,
+          "boxes": [
+            "Active",
+            "Sauna",
+            "Support",
+            "Blackfield",
+            "Timelapse"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "targeted-kerberoast",
+          "title": "Targeted Kerberoasting",
+          "commands": 5,
+          "boxes": [
+            "Escape",
+            "Support",
+            "Cascade",
+            "Blackfield"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "asrep-roasting",
+          "title": "AS-REP Roasting (özet)",
+          "commands": 4,
+          "boxes": [
+            "Sauna",
+            "Forest",
+            "Blackfield"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "ptt-overpth",
+          "title": "Pass-the-Ticket / OverPass-the-Hash",
+          "commands": 4,
+          "boxes": [
+            "Blackfield",
+            "Forest",
+            "Timelapse",
+            "Sauna"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "golden-silver-ticket",
+          "title": "Golden / Silver / Diamond / Sapphire Ticket",
+          "commands": 6,
+          "boxes": [
+            "Forest",
+            "Blackfield",
+            "Escape",
+            "Cascade"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "clock-skew",
+          "title": "Clock Skew Düzeltme",
+          "commands": 3,
+          "boxes": [
+            "Sauna",
+            "Active",
+            "Timelapse",
+            "Forest"
+          ],
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "num": 5,
+      "id": "delegation",
+      "title": "Kerberos Delegation (Unconstrained / Constrained / RBCD)",
+      "stage": "kerberos",
+      "status": "done",
+      "counts": {
+        "techniques": 4,
+        "tables": 2,
+        "cards": 0,
+        "steps": 0,
+        "sources": 0
+      },
+      "techniques": [
+        {
+          "id": "delegation-enum",
+          "title": "Delegasyon Keşfi (üç türü birlikte listele)",
+          "commands": 4,
+          "boxes": [
+            "Intelligence",
+            "Resourced",
+            "Rebound"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "unconstrained",
+          "title": "Unconstrained Delegation — DC'yi coerce et, TGT'sini çal",
+          "commands": 4,
+          "boxes": [
+            "Intelligence",
+            "Multimaster"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "constrained",
+          "title": "Constrained Delegation — S4U2self + S4U2proxy ile taklit",
+          "commands": 3,
+          "boxes": [
+            "Return",
+            "Remote"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "rbcd",
+          "title": "RBCD — FAKE$ oluştur, hedefe yaz, DC'yi ele geçir (tam zincir)",
+          "commands": 5,
+          "boxes": [
+            "Resourced",
+            "Rebound",
+            "Multimaster"
+          ],
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "num": 6,
+      "id": "acl",
+      "title": "ACL / Object Abuse (BloodHound Edge'leri)",
+      "stage": "privesc",
+      "status": "done",
+      "counts": {
+        "techniques": 7,
+        "tables": 2,
+        "cards": 0,
+        "steps": 0,
+        "sources": 0
+      },
+      "techniques": [
+        {
+          "id": "genericall-write",
+          "title": "GenericAll / GenericWrite — Tam Kontrol",
+          "commands": 3,
+          "boxes": [
+            "Support",
+            "Tombwatcher",
+            "Vintage",
+            "Fluffy"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "writedacl-owner",
+          "title": "WriteDacl / WriteOwner / Owns — Owner ol, kendine GenericAll ver",
+          "commands": 3,
+          "boxes": [
+            "Certified",
+            "Tombwatcher",
+            "Forest",
+            "Manager"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "forcechangepassword",
+          "title": "ForceChangePassword — Parolayı eski parola olmadan sıfırla",
+          "commands": 4,
+          "boxes": [
+            "Blackfield",
+            "Cascade",
+            "Support",
+            "Sauna"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "add-member",
+          "title": "AddMember / Self-Add-to-Group — Gruba kendini ekle",
+          "commands": 3,
+          "boxes": [
+            "Cascade",
+            "Vintage",
+            "Forest",
+            "Intelligence"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "shadow-credentials",
+          "title": "AddKeyCredentialLink → Shadow Credentials",
+          "commands": 4,
+          "boxes": [
+            "Certified",
+            "Tombwatcher",
+            "Vintage",
+            "Fluffy"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "gpo-abuse",
+          "title": "GPO Abuse — GPO üzerinden RCE / local admin",
+          "commands": 3,
+          "boxes": [
+            "TheFrizz",
+            "Intelligence",
+            "Manager"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "grant-dcsync",
+          "title": "DCSync Hakkı Verme → Tüm Domain'i Dump",
+          "commands": 4,
+          "boxes": [
+            "Forest",
+            "Sauna",
+            "Blackfield",
+            "Cascade"
+          ],
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "num": 7,
+      "id": "adcs",
+      "title": "AD CS (ADCS) — Certipy",
+      "stage": "privesc",
+      "status": "done",
+      "counts": {
+        "techniques": 10,
+        "tables": 2,
+        "cards": 0,
+        "steps": 0,
+        "sources": 0
+      },
+      "techniques": [
+        {
+          "id": "certipy-find",
+          "title": "Zafiyet Taraması — certipy find -vulnerable",
+          "commands": 2,
+          "boxes": [
+            "Certified",
+            "Escape",
+            "EscapeTwo",
+            "Authority",
+            "Manager"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "esc1",
+          "title": "ESC1 — Enrollee Supplies Subject (SAN spoof → DA)",
+          "commands": 2,
+          "boxes": [
+            "Escape",
+            "EscapeTwo",
+            "Authority",
+            "Fluffy"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "esc2-esc3",
+          "title": "ESC2 / ESC3 — Any Purpose & Enrollment Agent",
+          "commands": 2,
+          "boxes": [
+            "Vintage",
+            "TheFrizz",
+            "Escape"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "esc4",
+          "title": "ESC4 — Şablon Üzerinde Yazma Hakkı → ESC1'e Çevir",
+          "commands": 2,
+          "boxes": [
+            "EscapeTwo",
+            "Escape"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "esc6",
+          "title": "ESC6 — EDITF_ATTRIBUTESUBJECTALTNAME2 (CA SAN bayrağı)",
+          "commands": 1,
+          "boxes": [
+            "Escape",
+            "Sequel"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "esc7",
+          "title": "ESC7 — CA ManageCA/Officer Hakkı (SubCA issue)",
+          "commands": 2,
+          "boxes": [
+            "Manager"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "esc8",
+          "title": "ESC8 — HTTP/RPC Web Enrollment Relay (+ coerce)",
+          "commands": 2,
+          "boxes": [
+            "Authority"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "esc9-esc13",
+          "title": "ESC9 / ESC10 / ESC13 — No Security Ext & Policy Group Link",
+          "commands": 2,
+          "boxes": [
+            "Certified",
+            "TheFrizz",
+            "Manager"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "cert-auth-unpac",
+          "title": "Certificate → PKINIT → TGT → UnPAC-the-Hash",
+          "commands": 2,
+          "boxes": [
+            "Certified",
+            "Authority",
+            "Escape",
+            "EscapeTwo",
+            "Fluffy"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "pass-the-cert",
+          "title": "Pass-the-Cert — Sertifika ile LDAP/Schannel Shell",
+          "commands": 2,
+          "boxes": [
+            "Authority",
+            "Fluffy"
+          ],
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "num": 8,
+      "id": "dumping",
+      "title": "Credential Dumping & Lateral Execution",
+      "stage": "lateral",
+      "status": "done",
+      "counts": {
+        "techniques": 7,
+        "tables": 2,
+        "cards": 0,
+        "steps": 0,
+        "sources": 0
+      },
+      "techniques": [
+        {
+          "id": "secretsdump",
+          "title": "secretsdump.py — SAM/LSA + DCSync (uzaktan hash çıkarma)",
+          "commands": 4,
+          "boxes": [
+            "Active",
+            "Forest",
+            "Blackfield",
+            "Sauna",
+            "Cascade",
+            "Administrator"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "mimikatz",
+          "title": "mimikatz — LSASS'tan plaintext + hash + ticket (host içi)",
+          "commands": 4,
+          "boxes": [
+            "Blackfield",
+            "Sauna",
+            "Cascade",
+            "Monteverde",
+            "Administrator"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "lsassy-nanodump",
+          "title": "lsassy / nanodump — uzaktan & kaçınmalı LSASS dump",
+          "commands": 4,
+          "boxes": [
+            "Blackfield",
+            "Monteverde",
+            "Cicada",
+            "Administrator"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "laps",
+          "title": "LAPS — yönetilen local admin parolasını okuma",
+          "commands": 4,
+          "boxes": [
+            "Timelapse",
+            "Cicada",
+            "Flight",
+            "Support"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "gmsa",
+          "title": "gMSA — grup yönetilen servis hesabı parolasını dump",
+          "commands": 4,
+          "boxes": [
+            "Cicada",
+            "Intelligence",
+            "Flight"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "exec-methods",
+          "title": "Exec Methods + Pass-the-Hash (uzaktan komut yürütme)",
+          "commands": 5,
+          "boxes": [
+            "Active",
+            "Forest",
+            "Blackfield",
+            "Cascade",
+            "Administrator"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "runas-token",
+          "title": "RunAs / Token — farklı kullanıcı bağlamına geçme",
+          "commands": 4,
+          "boxes": [
+            "Sauna",
+            "Monteverde",
+            "Timelapse",
+            "Cascade"
+          ],
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "num": 9,
+      "id": "privesc",
+      "title": "Windows Local PrivEsc (Host İçi)",
+      "stage": "privesc",
+      "status": "done",
+      "counts": {
+        "techniques": 10,
+        "tables": 2,
+        "cards": 0,
+        "steps": 0,
+        "sources": 0
+      },
+      "techniques": [
+        {
+          "id": "se-impersonate",
+          "title": "SeImpersonate / SeAssignPrimaryToken → Potato Ailesi",
+          "commands": 6,
+          "boxes": [
+            "Jeeves",
+            "Jacko",
+            "Kevin",
+            "Nickel",
+            "Querier",
+            "Bounty",
+            "Remote"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "se-backup",
+          "title": "SeBackupPrivilege / SeRestorePrivilege → Hive & NTDS Çekme",
+          "commands": 4,
+          "boxes": [
+            "Access",
+            "Blackfield",
+            "Timelapse",
+            "Return",
+            "Fuse"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "se-debug",
+          "title": "SeDebugPrivilege → LSASS Dump",
+          "commands": 3,
+          "boxes": [
+            "Blackfield",
+            "Sizzle",
+            "Monteverde",
+            "Resolute"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "se-misc",
+          "title": "SeTakeOwnership / SeLoadDriver / SeManageVolume (Kısa Kartlar)",
+          "commands": 3,
+          "boxes": [
+            "Fuse",
+            "Kotarak",
+            "Static"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "always-install-elevated",
+          "title": "AlwaysInstallElevated → SYSTEM MSI",
+          "commands": 4,
+          "boxes": [
+            "Gofer",
+            "Love",
+            "Nickel"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "unquoted-service-path",
+          "title": "Unquoted Service Path",
+          "commands": 3,
+          "boxes": [
+            "Servmon",
+            "Slort",
+            "Jacko",
+            "Chatterbox"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "weak-service-perms",
+          "title": "Zayıf Servis İzinleri (binPath Hijack)",
+          "commands": 3,
+          "boxes": [
+            "Algernon",
+            "Kevin",
+            "Steel Mountain",
+            "Optimum"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "misconfig-hijack",
+          "title": "DLL Hijack / Scheduled Task / Autorun (Kısa Kartlar)",
+          "commands": 3,
+          "boxes": [
+            "Bastard",
+            "Nickel",
+            "DVR4",
+            "Craft"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "saved-creds",
+          "title": "Kayıtlı Kimlik Bilgileri (cmdkey, runas, dosyalar, history)",
+          "commands": 4,
+          "boxes": [
+            "Jerry",
+            "Fuse",
+            "Nest",
+            "Bankrobber",
+            "Chatterbox"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "automation",
+          "title": "Otomasyon: winPEAS / PowerUp / Seatbelt / SharpUp",
+          "commands": 5,
+          "boxes": [
+            "Optimum",
+            "Kotarak",
+            "MedJed",
+            "Shenzi"
+          ],
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "num": 10,
+      "id": "domainpriv",
+      "title": "Domain PrivEsc & Kritik CVE’ler",
+      "stage": "da",
+      "status": "done",
+      "counts": {
+        "techniques": 4,
+        "tables": 2,
+        "cards": 0,
+        "steps": 0,
+        "sources": 0
+      },
+      "techniques": [
+        {
+          "id": "zerologon",
+          "title": "Zerologon — DC Makine Parolasını Sıfırla → DCSync",
+          "commands": 6,
+          "boxes": [
+            "Zer0Logon",
+            "Multimaster",
+            "Rebound"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "nopac",
+          "title": "noPac — sAMAccountName Spoofing → DA",
+          "commands": 5,
+          "boxes": [
+            "Rebound",
+            "Vintage",
+            "Multimaster"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "printnightmare",
+          "title": "PrintNightmare — Spooler ile SYSTEM/DC",
+          "commands": 5,
+          "boxes": [
+            "Driver",
+            "Blackfield",
+            "Cicada"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "child-parent",
+          "title": "Child → Parent Domain — ExtraSIDs / SID History",
+          "commands": 6,
+          "boxes": [
+            "Multimaster",
+            "Cascade",
+            "Rebound",
+            "Vintage"
+          ],
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "num": 11,
+      "id": "mssql",
+      "title": "MSSQL Abuse",
+      "stage": "lateral",
+      "status": "done",
+      "counts": {
+        "techniques": 5,
+        "tables": 1,
+        "cards": 0,
+        "steps": 0,
+        "sources": 0
+      },
+      "techniques": [
+        {
+          "id": "mssql-discovery-login",
+          "title": "MSSQL Keşif + Login",
+          "commands": 3,
+          "boxes": [
+            "Querier",
+            "Manager",
+            "Nagoya",
+            "Vault",
+            "Silo"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "mssql-xp-cmdshell",
+          "title": "xp_cmdshell ile RCE",
+          "commands": 4,
+          "boxes": [
+            "Querier",
+            "Nagoya",
+            "Vault",
+            "Manager",
+            "Mailing"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "mssql-linked-servers",
+          "title": "Linked Servers (Zincirleme)",
+          "commands": 4,
+          "boxes": [
+            "Nagoya",
+            "Hutch",
+            "Vault",
+            "Silo",
+            "Nickel"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "mssql-execute-as",
+          "title": "EXECUTE AS / Impersonation",
+          "commands": 3,
+          "boxes": [
+            "Manager",
+            "Querier",
+            "Vault",
+            "Nagoya",
+            "Nickel"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "mssql-unc-hash",
+          "title": "UNC Path ile Hash Yakalama",
+          "commands": 4,
+          "boxes": [
+            "Nagoya",
+            "Squid",
+            "Hutch",
+            "Vault",
+            "Mailing"
+          ],
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "num": 12,
+      "id": "pivoting",
+      "title": "Pivoting & Tunneling",
+      "stage": "lateral",
+      "status": "done",
+      "counts": {
+        "techniques": 5,
+        "tables": 2,
+        "cards": 0,
+        "steps": 0,
+        "sources": 0
+      },
+      "techniques": [
+        {
+          "id": "ligolo-ng",
+          "title": "Ligolo-ng — Route Tabanlı Tünel (ÖNERİLEN)",
+          "commands": 5,
+          "boxes": [
+            "Trusted",
+            "Hybrid",
+            "Reflection",
+            "Lustrous",
+            "Sendai"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "chisel-socks",
+          "title": "Chisel — Reverse SOCKS Proxy + proxychains",
+          "commands": 4,
+          "boxes": [
+            "Kaiju",
+            "Push",
+            "Intercept",
+            "Breach",
+            "Hybrid"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "sshuttle",
+          "title": "sshuttle — SSH Üzerinden Şeffaf VPN-benzeri Route",
+          "commands": 3,
+          "boxes": [
+            "Reflection",
+            "Lustrous",
+            "Sendai",
+            "Breach"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "ssh-forward",
+          "title": "SSH Port Forwarding — Local (-L), Remote (-R), Dynamic (-D)",
+          "commands": 4,
+          "boxes": [
+            "Intercept",
+            "Push",
+            "Kaiju",
+            "Trusted",
+            "Reflection"
+          ],
+          "status": "done"
+        },
+        {
+          "id": "proxychains-cfg",
+          "title": "proxychains Yapılandırma + İç Ağa Araç Zincirleme",
+          "commands": 5,
+          "boxes": [
+            "Kaiju",
+            "Push",
+            "Intercept",
+            "Breach",
+            "Sendai"
+          ],
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "num": 13,
+      "id": "tools",
+      "title": "Araç Cheat-Kartları",
+      "stage": null,
+      "status": "done",
+      "counts": {
+        "techniques": 0,
+        "tables": 1,
+        "cards": 13,
+        "steps": 0,
+        "sources": 0
+      },
+      "techniques": []
+    },
+    {
+      "num": 14,
+      "id": "boxes",
+      "title": "Box-by-Box Teknik İndeksi",
+      "stage": null,
+      "status": "done",
+      "counts": {
+        "techniques": 0,
+        "tables": 4,
+        "cards": 0,
+        "steps": 0,
+        "sources": 0
+      },
+      "techniques": []
+    },
+    {
+      "num": 15,
+      "id": "fullchain",
+      "title": "Full Chain Walkthrough — Assembling the Pieces (PEN-200 M24)",
+      "stage": "da",
+      "status": "done",
+      "counts": {
+        "techniques": 0,
+        "tables": 1,
+        "cards": 0,
+        "steps": 11,
+        "sources": 0
+      },
+      "techniques": []
+    },
+    {
+      "num": 16,
+      "id": "sources",
+      "title": "Kaynaklar & Referanslar",
+      "stage": null,
+      "status": "done",
+      "counts": {
+        "techniques": 0,
+        "tables": 0,
+        "cards": 0,
+        "steps": 0,
+        "sources": 17
+      },
+      "techniques": []
+    }
+  ],
+  "totals": {
+    "sections": 17,
+    "techniques": 73,
+    "commands": 261,
+    "tables": 30,
+    "cards": 13,
+    "steps": 18,
+    "sources": 17,
+    "boxesIndexed": 80,
+    "boxesReferenced": 72
+  },
+  "status": "complete"
+}

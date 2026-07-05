@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="tr" data-mode="ghost" data-shift="true">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GHOSTWIRE — Domain Compromise Atlas. Offline AD/OSCP saldırı metodolojisi konsolu. TR açıklama + EN komut.">
+  <title>GHOSTWIRE · Domain Compromise Atlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <!-- background overlays -->
+  <div class="bg-layer bg-grid" aria-hidden="true"></div>
+  <div class="bg-layer bg-vignette" aria-hidden="true"></div>
+  <div class="bg-layer bg-sweep" aria-hidden="true"></div>
+  <div class="bg-layer bg-scanlines" aria-hidden="true"></div>
+  <div class="bg-layer bg-dots" aria-hidden="true"></div>
+
+  <!-- ===== Sidebar ===== -->
+  <aside class="nav" id="nav" aria-label="Bölümler">
+    <div class="nav-brand">
+      <div class="nav-logo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3C8 3 6 6 6 10v9l2-1.6L10 19l2-1.6L14 19l2-1.6L18 19v-9c0-4-2-7-6-7Z"></path><circle cx="9.5" cy="10.5" r="1"></circle><circle cx="14.5" cy="10.5" r="1"></circle></svg>
+      </div>
+      <div style="min-width:0">
+        <div class="nav-title">GHOSTWIRE</div>
+        <div class="nav-sub">MÜHENDİS·HAYALET</div>
+      </div>
+    </div>
+    <div class="nav-scroll">
+      <div class="nav-label">// ATTACK METHODOLOGY</div>
+      <nav class="nav-list" id="nav-list"></nav>
+    </div>
+    <div class="nav-foot">
+      <div class="row"><span>TEKNİK</span><span class="live" id="foot-owned">0 SAHİPLENİLDİ</span></div>
+      <div class="row"><span>TOPLAM</span><span class="pend" id="foot-total">73 TEKNİK</span></div>
+    </div>
+  </aside>
+
+  <!-- ===== Header ===== -->
+  <header class="head">
+    <button class="burger" id="burger" aria-label="Menü"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+    <button class="h-btn h-search" id="search-trigger" aria-label="Ara">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+      <span class="lbl">search the atlas</span>
+      <span class="h-key">CTRL K</span>
+    </button>
+    <nav class="rail" id="rail" aria-label="Attack chain"></nav>
+    <div class="h-right">
+      <div class="mode-toggle" id="mode-toggle">
+        <button data-mode="engineer"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3m0 14v3M2 12h3m14 0h3"></path><path d="M12 4 5 20h14L12 4Z"></path></svg><span class="mlbl">MÜHENDİS</span></button>
+        <button data-mode="ghost"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3C8.5 3 7 6 7 9.5V20l2-1.5L11 20l1-1.5L13 20l2-1.5L17 20V9.5C17 6 15.5 3 12 3Z"></path></svg><span class="mlbl">HAYALET</span></button>
+      </div>
+      <button class="h-btn vars-btn" id="vars-trigger" aria-label="Değişkenler">
+        <span class="sig">$_</span><span class="badge" id="vars-badge">VARS</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== Main ===== -->
+  <main class="main" id="content"></main>
+
+  <!-- ===== Variables panel (off-canvas) ===== -->
+  <aside class="vars" id="vars-panel" aria-label="Operatör değişkenleri">
+    <div class="vars-head">
+      <span class="sig">$_</span>
+      <div style="flex:1">
+        <div class="t1">OPERATOR VARIABLES</div>
+        <div class="t2">atlas boyunca canlı ikame edilir</div>
+      </div>
+      <button class="vars-close" id="vars-close" aria-label="Kapat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"></path></svg></button>
+    </div>
+    <div class="vars-body" id="vars-body"></div>
+    <div class="vars-foot">
+      <button class="demo" id="vars-demo">LOAD DEMO SET</button>
+      <button class="reset" id="vars-reset">RESET</button>
+    </div>
+  </aside>
+
+  <!-- ===== Command palette ===== -->
+  <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Arama">
+    <div class="pal-box">
+      <div class="pal-search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+        <input id="pal-input" placeholder="search techniques · commands · tools · boxes" spellcheck="false" autocomplete="off">
+        <span class="pal-esc">ESC</span>
+      </div>
+      <div class="pal-results" id="pal-results"></div>
+      <div class="pal-foot"><span>↑↓ gez</span><span>↵ git</span><span class="cnt" id="pal-count"></span></div>
+    </div>
+  </div>
+
+  <div class="scrim" id="scrim"></div>
+
+  <!-- ===== Data sink bootstrap ===== -->
+  <script>window.GW = { sections: [], push: function (s) { this.sections.push(s); } };</script>
+
+  <!-- ===== Data ===== -->
+  <script src="data/00-methodology.js"></script>
+  <script src="data/01-recon.js"></script>
+  <script src="data/02-enum.js"></script>
+  <script src="data/03-preauth.js"></script>
+  <script src="data/04-kerberos.js"></script>
+  <script src="data/05-delegation.js"></script>
+  <script src="data/06-acl.js"></script>
+  <script src="data/07-adcs.js"></script>
+  <script src="data/08-dumping-lateral.js"></script>
+  <script src="data/09-local-privesc.js"></script>
+  <script src="data/10-domain-privesc.js"></script>
+  <script src="data/11-mssql.js"></script>
+  <script src="data/12-pivoting.js"></script>
+  <script src="data/13-tools.js"></script>
+  <script src="data/14-boxes.js"></script>
+  <script src="data/15-fullchain.js"></script>
+  <script src="data/16-sources.js"></script>
+
+  <!-- ===== Engine ===== -->
+  <script src="assets/app.js"></script>
+</body>
+</html>
